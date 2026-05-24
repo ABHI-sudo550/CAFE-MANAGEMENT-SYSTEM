@@ -1,0 +1,41 @@
+# CAFE MANAGEMENT SYSTEM
+
+menu = {
+    "Pizza": 200,
+    "Burger": 120,
+    "Pasta": 150,
+    "Coffee": 80,
+    "Sandwich": 100
+}
+
+total_bill = 0
+
+print("===== WELCOME TO CAFE =====")
+
+while True:
+    print("\n------ MENU ------")
+    for item, price in menu.items():
+        print(f"{item} : Rs {price}")
+
+    choice = input("\nEnter item name to order: ")
+
+    if choice in menu:
+        quantity = int(input("Enter quantity: "))
+        
+        item_total = menu[choice] * quantity
+        total_bill += item_total
+
+        print(f"{choice} added successfully!")
+        print(f"Item Total = Rs {item_total}")
+
+    else:
+        print("Item not available!")
+
+    another = input("Do you want to order another item? (yes/no): ")
+
+    if another.lower() != "yes":
+        break
+
+print("\n===== FINAL BILL =====")
+print(f"Total Amount = Rs {total_bill}")
+print("Thank you! Visit Again ☕")
